@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHI TIẾT HỢP ĐỒNG - MU GAME SHOP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --mu-red: #DA291C; --mu-gold: #FBE122; --mu-black: #080808; --mu-grey: #1a1a1a; }
+        
+        body { font-family: 'Roboto', sans-serif; background: var(--mu-black); color: white; margin: 0; padding-bottom: 50px; }
+        
+        /* HEADER */
+        header { 
+            background: var(--mu-red); padding: 20px; text-align: center; 
+            border-bottom: 4px solid var(--mu-gold); font-family: 'Montserrat'; 
+            text-transform: uppercase; letter-spacing: 2px;
+        }
+        .btn-back { position: absolute; left: 20px; color: white; text-decoration: none; font-weight: bold; top: 25px; }
+
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
+
+        /* GALLERY */
+        .gallery-section { display: flex; flex-direction: column; gap: 15px; }
+        .main-img-container { width: 100%; border-radius: 15px; border: 2px solid #333; overflow: hidden; height: 450px; }
+        .main-img-container img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .thumb-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .thumb-list img { width: 100%; height: 80px; object-fit: cover; border-radius: 8px; cursor: pointer; opacity: 0.6; border: 2px solid transparent; transition: 0.3s; }
+        .thumb-list img.active { opacity: 1; border-color: var(--mu-red); }
+
+        /* INFO */
+        .info-section { background: var(--mu-grey); padding: 35px; border-radius: 20px; border: 1px solid #333; position: sticky; top: 100px; }
+        .badge-status { background: var(--mu-red); color: white; padding: 6px 15px; font-weight: 900; border-radius: 4px; font-size: 12px; display: inline-block; margin-bottom: 15px; }
+        .acc-name { font-family: 'Montserrat'; font-size: 26px; margin-bottom: 10px; color: var(--mu-gold); line-height: 1.3; }
+        .price-tag { font-size: 40px; font-weight: 900; color: var(--mu-red); margin: 25px 0; font-family: 'Montserrat'; border-bottom: 1px solid #333; padding-bottom: 20px; }
+
+        /* TABLE INFO */
+        .detail-table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        .detail-table td { padding: 15px 0; border-bottom: 1px solid #222; font-size: 15px; }
+        .detail-table td:first-child { color: #888; font-weight: bold; text-transform: uppercase; width: 45%; }
+        .detail-table td:last-child { color: white; text-align: right; font-weight: 500; }
+        .detail-table td i { color: var(--mu-red); margin-right: 8px; }
+
+        /* BUY BUTTON */
+        .btn-buy { 
+            background: var(--mu-red); color: white; border: none; width: 100%; padding: 22px; 
+            font-size: 18px; font-weight: 900; border-radius: 10px; cursor: pointer; 
+            text-transform: uppercase; transition: 0.3s; box-shadow: 0 6px 0 #8b1a12;
+        }
+        .btn-buy:hover { transform: translateY(-3px); box-shadow: 0 9px 20px rgba(218, 41, 28, 0.4); }
+        
+        .secure-banner { margin-top: 25px; padding: 15px; background: rgba(0, 255, 0, 0.05); border: 1px dashed #00ff00; border-radius: 10px; font-size: 13px; color: #00ff00; text-align: center; }
+
+        @media (max-width: 900px) { .container { grid-template-columns: 1fr; } .main-img-container { height: 300px; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> QUAY LẠI</a>
+    <h1>Chi Tiết Chuyển Nhượng</h1>
+</header>
+
+<div class="container" id="detail-content">
+    </div>
+
+<script>
+    // DATABASE GIỐNG HỆT TRANG CHỦ ĐỂ ĐỒNG BỘ DỮ LIỆU
+    const database = [
+        { 
+            id: 1, 
+            title: "ACC LIÊN QUÂN - 300 SKIN - FULL TƯỚNG VVIP", 
+            price: 850000, 
+            rank: "Cao Thủ", 
+            skin: "300+ Trang phục", 
+            info: "Sạch 100%", 
+            secure: "Bảo hành trọn đời",
+            badge: "HOT",
+            images: [
+                "https://shopthanhtv.com/tep-tin/16917570221.jpg",
+                "https://shopthanhtv.com/tep-tin/1691757022Screenshot_20230811-202851.png",
+                "https://shopthanhtv.com/tep-tin/1691757022Screenshot_20230811-202617.png"
+            ]
+        },
+        { 
+            id: 2, 
+            title: "ACC FC24 - ĐỘI HÌNH MU + ICON RONALDO", 
+            price: 3500000, 
+            rank: "Thách Đấu", 
+            skin: "Full Icon Prime", 
+            info: "50 Tỷ BP", 
+            secure: "Giao dịch trung gian",
+            badge: "LEGEND",
+            images: [
+                "https://shopfifavn.com/images/s0/666f40076cf599f3a5a52fe85d1606fc/1.jpg",
+                "https://shopfifavn.com/images/s0/fabb3b65a2fd4d999be0752bacbef9ee/2.jpg",
+                "https://shopfifavn.com/images/s0/94916a0df2570f9789b8c563ffeb20bd/6.jpg"
+            ]
+        },
+        { 
+            id: 3, 
+            title: "ACC VALORANT - FULL SKIN REAVER & PHANTOM", 
+            price: 1200000, 
+            rank: "Kim Cương", 
+            skin: "Siêu phẩm cấp S", 
+            info: "Trắng thông tin", 
+            secure: "1 đổi 1",
+            badge: "VVIP",
+            images: [
+                "https://cdn3.upanh.info/upload/server-sw3/product-acc/1957983/69c0fe4c40e25.webp",
+                "https://cdn3.upanh.info/upload/server-sw3/product-acc/1957983/69c0fe4c40e25.webp"
+            ]
+        },
+        { 
+    id: 4, 
+    game: "Liên Quân", 
+    title: "ACC LIÊN QUÂN - FULL SKIN TIÊN HIỆP - NAKROTH LÔI QUANG", 
+    price: 450000, 
+    rank: "Tinh Anh", 
+    skin: "120 Trang phục (Full Tiên Hiệp)", 
+    info: "Trắng SĐT / Facebook", 
+    secure: "An toàn 100% - Bảo hành", 
+    badge: "SALE",
+    images: [
+        "https://lienquanshop.vn/Data/ResizeImage/images/game/acc-43387/legendofh1705gmailcomx900x900x4.webp", // Ảnh chính
+        "https://lienquanshop.vn/Data/ResizeImage/images/game/acc-43387/189175807853335204322x900x900x4.webp", // Ảnh minh họa skin 1
+        "https://lienquanshop.vn/Data/ResizeImage/images/game/acc-43387/151156012106084504627x900x900x4.webp" // Ảnh minh họa skin 2
+    ]
+       },
+        { 
+    id: 5, 
+    game: "Free Fire", 
+    title: "ACC FF - ĐỒNG HÀNH QUỶ DẠ XOA - MP40 COBRA LV MAX", 
+    price: 1500000, 
+    rank: "Huyền Thoại", 
+    skin: "MP40 Cobra, AK Rồng Xanh", 
+    info: "Trắng thông tin", 
+    secure: "Bảo hành 100%", 
+    badge: "SĂN ĐÓN",
+    img: "https://cdn3.upanh.info/upload/server-sw3/product-acc/1919646/697f14c86396d.webp",
+    images: [
+        "https://cdn3.upanh.info/upload/server-sw3/product-acc/1919646/697f14c86396d.webp",
+        "https://cdn3.upanh.info/upload/server-sw3/product-acc/1919646/697f14c8e7eb7.webp"
+           ]
+       },
+       { 
+    id: 6, 
+    game: "Free Fire", 
+    title: "ACC FF GIÁ RẺ - CÓ AK RỒNG XANH LV7 & M1014 LV7", 
+    price: 500000, 
+    rank: "Kim Cương IV", 
+    skin: "AK Rồng Xanh, M1014 Long Tộc", 
+    info: "Sạch thông tin", 
+    secure: "1 đổi 1", 
+    badge: "GIÁ RẺ",
+    img: "https://cdn3.upanh.info/upload/server-sw3/product-acc/1923554/6989aebe63597.webp",
+    images: ["https://cdn3.upanh.info/upload/server-sw3/product-acc/1923554/6989aec30246b.webp"]
+      }
+       ];
+
+    // LẤY ID TỪ URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const accId = parseInt(urlParams.get('id'));
+    const acc = database.find(item => item.id === accId);
+
+    const container = document.getElementById('detail-content');
+
+    if (acc) {
+        container.innerHTML = `
+            <div class="gallery-section">
+                <div class="main-img-container">
+                    <img src="${acc.images[0]}" id="mainImg">
+                </div>
+                <div class="thumb-list">
+                    ${acc.images.map((img, index) => `
+                        <img src="${img}" class="${index === 0 ? 'active' : ''}" onclick="changeImg(this)">
+                    `).join('')}
+                </div>
+                <div style="background:#111; padding:25px; border-radius:15px; border:1px solid #333; margin-top:10px;">
+                    <h3 style="color:var(--mu-gold); margin-top:0;"><i class="fas fa-file-contract"></i> Điều Khoản Cam Kết</h3>
+                    <p style="font-size:14px; color:#aaa; line-height:1.7;">
+                        Mọi tài khoản tại MU Game Shop đều được kiểm duyệt gắt gao. Chúng tôi cam kết bảo hành vĩnh viễn đối với các lỗi từ phía hệ thống. Quý khách vui lòng đổi mật khẩu sau khi nhận bàn giao từ Sir Alex.
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="badge-status"><i class="fas fa-crown"></i> ${acc.badge} EDITION</div>
+                <h1 class="acc-name">${acc.title}</h1>
+                <p style="color:#666; font-size:13px;">Mã số hợp đồng: #MU-${acc.id}00${acc.price/1000}</p>
+                
+                <div class="price-tag">${acc.price.toLocaleString()}đ</div>
+
+                <table class="detail-table">
+                    <tr><td><i class="fas fa-medal"></i> Xếp hạng</td><td>${acc.rank}</td></tr>
+                    <tr><td><i class="fas fa-tshirt"></i> Trang phục</td><td>${acc.skin}</td></tr>
+                    <tr><td><i class="fas fa-info-circle"></i> Tình trạng</td><td>${acc.info}</td></tr>
+                    <tr><td><i class="fas fa-shield-alt"></i> Bảo mật</td><td>${acc.secure}</td></tr>
+                    <tr><td><i class="fas fa-history"></i> Thời gian GD</td><td>Tức thì (30s)</td></tr>
+                </table>
+
+                <button class="btn-buy" onclick="handleBuy()"><i class="fas fa-signature"></i> Ký Hợp Đồng Mua Ngay</button>
+                
+                <div class="secure-banner">
+                    <i class="fas fa-check-circle"></i> Đã kiểm duyệt y tế (Security Check) thành công!
+                </div>
+            </div>
+        `;
+    } else {
+        container.innerHTML = `<h2 style="grid-column: 1/-1; text-align:center;">Dữ liệu không tồn tại hoặc đã bị xóa!</h2>`;
+    }
+
+    // HÀM ĐỔI ẢNH KHI CLICK THUMBNAIL
+    function changeImg(el) {
+        document.getElementById('mainImg').src = el.src;
+        const thumbs = document.querySelectorAll('.thumb-list img');
+        thumbs.forEach(t => t.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    // HÀM XỬ LÝ KHI BẤM MUA
+    function handleBuy() {
+        alert("Sir Alex đang soạn thảo hợp đồng... Vui lòng chuyển khoản theo hướng dẫn ở phần thanh toán tại trang chủ!");
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAFFORD GAME SHOP - TRUNG TÂM KÝ KẾT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root { --mu-red: #DA291C; --mu-gold: #FBE122; --mu-black: #000000; }
+        body { font-family: 'Roboto', sans-serif; background: var(--mu-black); color: white; margin: 0; }
+        
+        header { 
+            background: var(--mu-red); padding: 15px 5%; display: flex; 
+            justify-content: space-between; align-items: center; border-bottom: 4px solid var(--mu-gold);
+        }
+        .logo { font-family: 'Montserrat'; font-weight: 900; font-size: 22px; color: white; text-decoration: none; }
+        
+        .container { max-width: 1000px; margin: 50px auto; padding: 0 20px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; }
+        
+        /* Bảng hợp đồng */
+        .card { background: #1a1a1a; border-radius: 15px; padding: 30px; border: 1px solid #333; }
+        h2 { color: var(--mu-gold); font-family: 'Montserrat'; text-transform: uppercase; margin-top: 0; border-bottom: 2px solid var(--mu-red); padding-bottom: 15px; }
+        
+        .item-list { margin: 20px 0; min-height: 100px; }
+        .item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #333; }
+        .total-price { font-size: 24px; font-weight: 900; color: var(--mu-red); display: flex; justify-content: space-between; margin-top: 20px; }
+
+        /* Cổng thanh toán */
+        .payment-zone { text-align: center; }
+        .qr-wrap { background: white; padding: 15px; border-radius: 15px; display: inline-block; margin-bottom: 20px; }
+        .qr-wrap img { width: 200px; height: 200px; display: block; }
+        
+        .btn-final { 
+            width: 100%; padding: 18px; background: var(--mu-red); color: white; border: none; 
+            font-weight: 900; border-radius: 8px; cursor: pointer; text-transform: uppercase; font-size: 16px;
+        }
+        .btn-final:hover { transform: scale(1.03); background: #ff1a1a; box-shadow: 0 0 20px rgba(218,41,28,0.4); }
+
+        .back-home { display: inline-block; margin-top: 20px; color: #888; text-decoration: none; font-size: 14px; }
+        .back-home:hover { color: var(--mu-gold); }
+
+        @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">MU <span>GAME SHOP</span></a>
+    <div style="font-weight: bold; font-size: 13px;"><i class="fas fa-shield-alt"></i> GIAO DỊCH BẢO MẬT</div>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>CHI TIẾT HỢP ĐỒNG</h2>
+        <div id="contract-list" class="item-list">
+            </div>
+        <div class="total-price">
+            <span>TỔNG CHI PHÍ:</span>
+            <span id="total-val">0đ</span>
+        </div>
+        <div style="margin-top: 30px; font-size: 14px; color: #aaa; line-height: 1.6;">
+            <p><i class="fas fa-info-circle"></i> <b>Lưu ý:</b> Sau khi quét mã thanh toán thành công, hãy nhấn nút xác nhận bên phải. Hệ thống sẽ ghi nhận và gửi thông tin tài khoản qua tin nhắn cho bạn trong 30s.</p>
+        </div>
+    </div>
+
+    <div class="card payment-zone">
+        <h3 style="color: var(--mu-red); margin-bottom: 20px;">QUÉT MÃ MB BANK</h3>
+        <div class="qr-wrap">
+            <img id="qr-code" src="https://img.vietqr.io/image/mbbank-0367676767-compact2.jpg?amount=0&addTag=MU_GAME">
+        </div>
+        <p style="font-weight: bold; margin-bottom: 25px;">Nội dung: <span style="color: var(--mu-gold);">KY HOP DONG MU</span></p>
+        
+        <button class="btn-final" onclick="finishContract()">XÁC NHẬN HOÀN TẤT</button>
+        
+        <a href="index.html" class="back-home"><i class="fas fa-arrow-left"></i> Quay lại thị trường chuyển nhượng</a>
+    </div>
+</div>
+
+<script>
+    // Lấy dữ liệu giỏ hàng đã lưu từ trang index.html
+    function loadContract() {
+        const savedCart = JSON.parse(localStorage.getItem('mu_cart')) || [];
+        const listEl = document.getElementById('contract-list');
+        const totalEl = document.getElementById('total-val');
+        const qrImg = document.getElementById('qr-code');
+        
+        if (savedCart.length === 0) {
+            listEl.innerHTML = "<p style='color:#555'>Chưa có cầu thủ nào được chọn...</p>";
+            return;
+        }
+
+        let total = 0;
+        listEl.innerHTML = savedCart.map(item => {
+            total += item.price;
+            return `
+                <div class="item">
+                    <span>${item.title}</span>
+                    <strong style="color:var(--mu-gold)">${item.price.toLocaleString()}đ</strong>
+                </div>
+            `;
+        }).join('');
+
+        totalEl.innerText = total.toLocaleString() + "đ";
+        // Cập nhật QR với số tiền thật
+        qrImg.src = `https://img.vietqr.io/image/mbbank-0367676767-compact2.jpg?amount=${total}&addTag=MU_GAME`;
+    }
+
+    function finishContract() {
+        const cart = JSON.parse(localStorage.getItem('mu_cart')) || [];
+        if (cart.length === 0) {
+            alert("Vui lòng quay lại chọn acc trước khi ký hợp đồng!");
+            return;
+        }
+
+        // Hiệu ứng pháo hoa
+        confetti({
+            particleCount: 150,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#DA291C', '#FBE122', '#ffffff']
+        });
+
+        setTimeout(() => {
+            alert("HỢP ĐỒNG ĐÃ ĐƯỢC KÍ KẾT!\nChúc mừng bạn đã sở hữu dàn siêu sao của MU GAME SHOP.");
+            localStorage.removeItem('mu_cart'); // Xóa giỏ hàng sau khi xong
+            window.location.href = "index.html"; // Quay về trang chủ
+        }, 800);
+    }
+
+    loadContract();
+</script>
+
+</body>
+</html>
